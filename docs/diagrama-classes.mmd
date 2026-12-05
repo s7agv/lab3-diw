@@ -1,0 +1,88 @@
+classDiagram
+  class Usuario {
+    +id
+    +nome
+    +email
+    +perfil
+    +login(email, senha)$
+    +criarSenha(email, senha)$
+    +logout()
+  }
+  class Aluno {
+    +curso_id
+    +matricular(ofertaId, tipo)
+    +cancelar(matriculaId)
+    +confirmar(curriculoId)
+    +listarMatriculas()
+  }
+  class Professor {
+    +listarOfertas()
+    +listarAlunos(ofertaId)
+  }
+  class Secretaria {
+    +gerarCurriculo(dados, id)
+    +encerrarPeriodo(curriculoId)
+  }
+  class Registro {
+    +id
+    +salvar()
+    +excluir()
+  }
+  class Curso {
+    +nome
+    +creditos
+  }
+  class Disciplina {
+    +nome
+    +creditos
+    +vincular(cursos)
+  }
+  class Pessoa {
+    +nome
+    +email
+    +perfil
+    +curso_id
+  }
+  class Curriculo {
+    +semestre
+    +inicio
+    +fim
+    +encerrado
+    +periodoAberto()
+  }
+  class Oferta {
+    +curriculo_id
+    +disciplina_id
+    +professor_id
+    +inscritos
+    +status
+    +temVaga()
+  }
+  class Matricula {
+    +id
+    +aluno_id
+    +oferta_id
+    +tipo
+    +cancelar()
+  }
+  class SistemaCobranca {
+    +notificar(curriculoId)
+  }
+
+  Usuario <|-- Aluno
+  Usuario <|-- Professor
+  Usuario <|-- Secretaria
+  Registro <|-- Curso
+  Registro <|-- Disciplina
+  Registro <|-- Pessoa
+  Registro <|-- Curriculo
+  Registro <|-- Oferta
+  Curso "*" -- "*" Disciplina
+  Curso "1" -- "*" Aluno
+  Curriculo "1" *-- "*" Oferta
+  Disciplina "1" -- "*" Oferta
+  Professor "1" -- "*" Oferta
+  Aluno "1" -- "*" Matricula
+  Oferta "1" -- "0..60" Matricula
+  Secretaria ..> Curriculo : gera
+  Aluno ..> SistemaCobranca : confirma
