@@ -1,0 +1,133 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f7f9fc; --surface: #fff; --text: #1a1a1a; --muted: #5f6b7a;
+  --brand: #14213d; --accent: #2b6cb0; --accent-h: #215387; --on-accent: #fff;
+  --title: #2b6cb0; --line: #d5deea; --tag: #eef3f8;
+  --head: #2b6cb0; --on-head: #fff;
+}
+/* tema escuro */
+:root[data-tema="dark"] {
+  --bg: #15161b; --surface: #1e2027; --text: #e8eaf0; --muted: #9ba1b0;
+  --brand: #101116; --accent: #4aa8f0; --accent-h: #7cc3f7; --on-accent: #0b1220;
+  --title: #90cdf4; --line: #32343f; --tag: #2a2e3d;
+  --head: #22314f; --on-head: #cfe0ff;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h2 {
+  margin-top: 4px;
+  margin-bottom: 10px;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 6px;
+}
+h3 { margin: 14px 0 6px; color: var(--title); }
+
+#toc {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+#toc p { margin: 0 auto 0 0; font-size: 1.15rem; }
+#toc a {
+  display: block;
+  color: #cfe0ff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+#toc a:hover, #toc a.ativo { background: rgba(255,255,255,0.14); color: #fff; }
+#toc a.perfil { margin-left: 8px; font-weight: 600; color: #fff; }
+
+main {
+  min-width: 0;
+  padding: 0 24px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+header#d1 {
+  background-color: var(--brand);
+  color: #fff;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  border-radius: 1em;
+}
+footer p { margin: 2px 0; }
+footer {
+  background: var(--brand);
+  color: #fff;
+  padding: 14px 20px;
+  margin-top: 20px;
+  text-align: center;
+  border-radius: 0.6em;
+}
+
+section { padding: 18px 0; border-bottom: 1px solid var(--line); }
+a { color: var(--accent); }
+.dica { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+
+#toc .perfil { margin-left: 8px; font-weight: 600; }
+
+/* formulários */
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 20px; }
+.full { grid-column: 1 / -1; }
+fieldset { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+legend { font-weight: bold; padding: 0 4px; font-size: 1rem; float: none; width: auto; color: var(--title); }
+input, select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fw { width: 100%; margin-bottom: 6px; }
+
+/* tabelas */
+table { border-collapse: collapse; margin: 12px 0; width: 100%; background: var(--surface); }
+th, td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+th { background: var(--head); color: var(--on-head); }
+caption { caption-side: top; font-weight: bold; margin-bottom: 6px; color: var(--text); }
+td .btn { margin: 2px 4px 2px 0; }
+
+/* bootstrap com cores do tema */
+.btn-primary {
+  --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent-h); --bs-btn-hover-border-color: var(--accent-h); --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-h); --bs-btn-active-border-color: var(--accent-h); --bs-btn-active-color: var(--on-accent);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--accent); --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent); --bs-btn-hover-border-color: var(--accent); --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent); --bs-btn-active-border-color: var(--accent); --bs-btn-active-color: var(--on-accent);
+}
+.btn-link { --bs-btn-color: var(--accent); --bs-btn-hover-color: var(--accent-h); }
+
+@media (max-width: 700px) {
+  #toc { padding: 10px 14px; }
+  main { padding: 0 14px 30px; }
+  .grid-form { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+}

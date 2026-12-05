@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-acesso="secretaria">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Matrículas - Alunos e Professores</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</head>
+<body>
+
+<nav id="toc"></nav>
+
+<main>
+  <header id="d1">
+    <h1>Alunos e Professores</h1>
+  </header>
+
+  <section>
+    <h2>Cadastro</h2>
+    <form id="form-pessoa" class="grid-form">
+      <input type="hidden" name="uid">
+      <fieldset>
+        <legend>Informações Pessoais:</legend>
+        Nome: <input type="text" name="nome" class="fw" required><br>
+        E-mail: <input type="email" name="email" class="fw" required>
+      </fieldset>
+      <fieldset>
+        <legend>Vínculo:</legend>
+        Perfil: <select name="perfil" class="fw"><option value="aluno">Aluno</option><option value="professor">Professor</option></select><br>
+        Curso (aluno): <select name="curso_id" class="fw"></select>
+      </fieldset>
+      <div class="full">
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+      </div>
+    </form>
+  </section>
+  <section>
+    <h2>Lista</h2>
+    <table border="1">
+      <caption>Alunos e professores</caption>
+      <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Curso</th><th>Ações</th></tr></thead>
+      <tbody id="tb-pessoas"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Sistema de Matrículas - PUC Minas DIW</p>
+  </footer>
+</main>
+
+<script src="util.js"></script>
+<script src="models.js"></script>
+<script src="pessoas.js"></script>
+</body>
+</html>

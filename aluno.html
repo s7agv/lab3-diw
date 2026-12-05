@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-acesso="aluno">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Matrículas - Matrícula</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</head>
+<body>
+
+<nav id="toc"></nav>
+
+<main>
+  <header id="d1">
+    <h1>Matrícula</h1>
+  </header>
+
+  <p id="periodo"></p>
+  <section>
+    <h2>Disciplinas Ofertadas</h2>
+    <table border="1">
+      <caption>Máximo de 60 alunos por disciplina</caption>
+      <thead><tr><th>Disciplina</th><th>Créditos</th><th>Professor</th><th>Vagas</th><th>Ações</th></tr></thead>
+      <tbody id="tb-ofertas"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Minhas Matrículas</h2>
+    <table border="1">
+      <caption>4 obrigatórias e 2 optativas</caption>
+      <thead><tr><th>Disciplina</th><th>Tipo</th><th>Situação</th><th>Ações</th></tr></thead>
+      <tbody id="tb-matriculas"></tbody>
+    </table>
+  </section>
+  <section>
+    <button id="btn-confirmar" class="btn btn-success">Confirmar matrícula</button>
+    <p id="cobranca" class="dica"></p>
+  </section>
+
+  <footer>
+    <p>Sistema de Matrículas - PUC Minas DIW</p>
+  </footer>
+</main>
+
+<script src="util.js"></script>
+<script src="models.js"></script>
+<script src="aluno.js"></script>
+</body>
+</html>

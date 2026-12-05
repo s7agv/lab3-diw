@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-acesso="secretaria">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Matrículas - Cursos e Disciplinas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</head>
+<body>
+
+<nav id="toc"></nav>
+
+<main>
+  <header id="d1">
+    <h1>Cursos e Disciplinas</h1>
+  </header>
+
+  <section>
+    <h2>Curso</h2>
+    <form id="form-curso" class="grid-form">
+      <input type="hidden" name="cid">
+      <fieldset>
+        <legend>Dados do Curso:</legend>
+        Nome: <input type="text" name="nome" class="fw" required><br>
+        Créditos: <input type="number" name="creditos" class="fw" min="1" required>
+      </fieldset>
+      <div class="full">
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+      </div>
+    </form>
+    <table border="1">
+      <caption>Cursos</caption>
+      <thead><tr><th>Nome</th><th>Créditos</th><th>Ações</th></tr></thead>
+      <tbody id="tb-cursos"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Disciplina</h2>
+    <form id="form-disciplina" class="grid-form">
+      <input type="hidden" name="did">
+      <fieldset>
+        <legend>Dados da Disciplina:</legend>
+        Nome: <input type="text" name="nome" class="fw" required><br>
+        Créditos: <input type="number" name="creditos" class="fw" min="1" required>
+      </fieldset>
+      <fieldset>
+        <legend>Cursos:</legend>
+        <div id="chk-cursos"></div>
+      </fieldset>
+      <div class="full">
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+      </div>
+    </form>
+    <table border="1">
+      <caption>Disciplinas</caption>
+      <thead><tr><th>Nome</th><th>Créditos</th><th>Cursos</th><th>Ações</th></tr></thead>
+      <tbody id="tb-disciplinas"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Sistema de Matrículas - PUC Minas DIW</p>
+  </footer>
+</main>
+
+<script src="util.js"></script>
+<script src="models.js"></script>
+<script src="cursos.js"></script>
+</body>
+</html>

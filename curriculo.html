@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-acesso="secretaria">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Matrículas - Currículo do Semestre</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</head>
+<body>
+
+<nav id="toc"></nav>
+
+<main>
+  <header id="d1">
+    <h1>Currículo do Semestre</h1>
+  </header>
+
+  <section>
+    <h2>Período de Matrículas</h2>
+    <form id="form-curriculo" class="grid-form">
+      <input type="hidden" name="cid">
+      <fieldset>
+        <legend>Semestre:</legend>
+        Semestre: <input type="text" name="semestre" class="fw" placeholder="2027/1" required>
+      </fieldset>
+      <fieldset>
+        <legend>Datas:</legend>
+        Início: <input type="date" name="inicio" class="fw" required><br>
+        Fim: <input type="date" name="fim" class="fw" required>
+      </fieldset>
+      <div class="full">
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+      </div>
+    </form>
+    <table border="1">
+      <caption>Currículos</caption>
+      <thead><tr><th>Semestre</th><th>Início</th><th>Fim</th><th>Situação</th><th>Ações</th></tr></thead>
+      <tbody id="tb-curriculos"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Ofertas</h2>
+    <form id="form-oferta" class="grid-form">
+      <fieldset>
+        <legend>Nova Oferta:</legend>
+        Semestre: <select name="curriculo_id" class="fw" required></select><br>
+        Disciplina: <select name="disciplina_id" class="fw" required></select><br>
+        Professor: <select name="professor_id" class="fw" required></select><br>
+        <button type="submit" class="btn btn-success">Ofertar</button>
+      </fieldset>
+    </form>
+    <table border="1">
+      <caption>Disciplinas do semestre selecionado</caption>
+      <thead><tr><th>Disciplina</th><th>Professor</th><th>Inscritos</th><th>Situação</th><th>Ações</th></tr></thead>
+      <tbody id="tb-ofertas"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Sistema de Cobranças</h2>
+    <table border="1">
+      <caption>Notificações recebidas</caption>
+      <thead><tr><th>Aluno</th><th>Semestre</th><th>Disciplinas</th><th>Atualizado</th></tr></thead>
+      <tbody id="tb-cobrancas"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Sistema de Matrículas - PUC Minas DIW</p>
+  </footer>
+</main>
+
+<script src="util.js"></script>
+<script src="models.js"></script>
+<script src="curriculo.js"></script>
+</body>
+</html>
